@@ -69,6 +69,27 @@ function openApp(key) {
   wins[id] = item;
   winLayer.appendChild(win);
 
+  bar.onmousedown = (e) => {
+    if (e.target.closest('.win-btns')) return;
+    const sx = e.clientX;
+    const sy = e.clientY;
+    const ox = win.offsetLeft;
+    const oy = win.offsetTop;
+
+    function move(ev) {
+      const nx = ox + (ev.clientX - sx);
+      let ny = oy + (ev.clientY - sy);
+      win.style.left = nx + 'px';
+      win.style.top = ny + 'px';
+    }
+    function stop() {
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseup', stop);
+    }
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', stop);
+  };
+
   win.querySelector('[data-a="close"]').onclick = (e) => {
     e.stopPropagation();
     closeWin(id);
