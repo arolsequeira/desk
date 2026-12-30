@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>desk - wip</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="desktop" class="desktop wp-teal">
+    <div id="icons" class="icons">
+      <button type="button" class="desk-icon" data-app="notes">
+        <svg viewBox="0 0 32 32" width="32" height="32">
+          <rect x="5" y="3" width="22" height="26" fill="#fffff0" stroke="#000" stroke-width="1.5"/>
+          <rect x="5" y="3" width="22" height="6" fill="#000080" stroke="#000" stroke-width="1.5"/>
+          <line x1="9" y1="13" x2="23" y2="13" stroke="#555" stroke-width="1.5"/>
+          <line x1="9" y1="17" x2="23" y2="17" stroke="#555" stroke-width="1.5"/>
+          <line x1="9" y1="21" x2="18" y2="21" stroke="#555" stroke-width="1.5"/>
+        </svg>
+        <span>Notes</span>
+      </button>
+    </div>
+
+    <div id="win-layer" class="win-layer"></div>
+
+    <div id="taskbar" class="taskbar">
+      <div id="task-tabs" class="task-tabs"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
