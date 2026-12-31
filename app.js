@@ -31,12 +31,57 @@ function getIconLabelUnused(key) {
   return map[key] || key;
 }
 
+function focusTopRemaining() {
+  let top = null;
+  Object.values(wins).forEach(w => {
+    if (!w.min && (!top || Number(w.el.style.zIndex) > Number(top.el.style.zIndex))) {
+      top = w;
+    }
+  });
+  if (top) focusWin(top.id);
+}
+
+function focusWin(id) {
+  const w = wins[id];
+  if (!w) return;
+  if (w.min) {
+    w.min = false;
+    w.el.classList.remove('minimized');
+  }
+  activeId = id;
+  zTop++;
+  w.el.style.zIndex = zTop;
+  Object.values(wins).forEach(other => {
+    const on = other.id === id && !other.min;
+    other.el.classList.toggle('active', on);
+    other.tab.classList.toggle('active', on);
+  });
+}
+
+function minimizeWin(id) {
+  const w = wins[id];
+  if (!w) return;
+  w.min = true;
+  w.el.classList.add('minimized');
+  w.el.classList.remove('active');
+  w.tab.classList.remove('active');
+  if (activeId === id) {
+    activeId = null;
+    focusTopRemaining();
+  }
+}
+
 function closeWin(id) {
   const w = wins[id];
   if (!w) return;
   if (w.cleanup) w.cleanup();
   w.el.remove();
+  w.tab.remove();
   delete wins[id];
+  if (activeId === id) {
+    activeId = null;
+    focusTopRemaining();
+  }
 }
 
 function openApp(key) {
@@ -57,20 +102,36 @@ function openApp(key) {
     '<div class="win-bar">' +
       '<span class="win-title">' + spec.title + '</span>' +
       '<div class="win-btns">' +
+        '<button type="button" class="win-ctrl" data-a="min">_</button>' +
         '<button type="button" class="win-ctrl" data-a="close">X</button>' +
       '</div>' +
     '</div>' +
     '<div class="win-body"></div>';
 
+  const tab = document.createElement('button');
+  tab.type = 'button';
+  tab.className = 'task-tab';
+  tab.textContent = spec.title;
+  tab.onclick = () => {
+    const item = wins[id];
+    if (!item) return;
+    if (activeId === id && !item.min) minimizeWin(id);
+    else focusWin(id);
+  };
+  taskTabs.appendChild(tab);
+
   const bar = win.querySelector('.win-bar');
   const body = win.querySelector('.win-body');
 
-  const item = { id, key, el: win, min: false, cleanup: null };
+  const item = { id, key, el: win, tab, min: false, cleanup: null };
   wins[id] = item;
   winLayer.appendChild(win);
 
+  win.onmousedown = () => focusWin(id);
+
   bar.onmousedown = (e) => {
     if (e.target.closest('.win-btns')) return;
+    focusWin(id);
     const sx = e.clientX;
     const sy = e.clientY;
     const ox = win.offsetLeft;
@@ -90,11 +151,16 @@ function openApp(key) {
     window.addEventListener('mouseup', stop);
   };
 
+  win.querySelector('[data-a="min"]').onclick = (e) => {
+    e.stopPropagation();
+    minimizeWin(id);
+  };
   win.querySelector('[data-a="close"]').onclick = (e) => {
     e.stopPropagation();
     closeWin(id);
   };
 
+  focusWin(id);
   console.log('open win', key, id);
   return true;
 }
