@@ -140,6 +140,8 @@ function openApp(key) {
     function move(ev) {
       const nx = ox + (ev.clientX - sx);
       let ny = oy + (ev.clientY - sy);
+      // prevent dragging above top bar
+      if (ny < 0) ny = 0;
       win.style.left = nx + 'px';
       win.style.top = ny + 'px';
     }
