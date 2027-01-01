@@ -1,6 +1,9 @@
 const desktop = document.getElementById('desktop');
 const winLayer = document.getElementById('win-layer');
 const taskTabs = document.getElementById('task-tabs');
+const startBtn = document.getElementById('start-btn');
+const startMenu = document.getElementById('start-menu');
+const clockEl = document.getElementById('clock');
 
 const APPS = {
   notes: { title: 'Notes', w: 380, h: 270 },
@@ -29,6 +32,20 @@ function snapToEdgeStub(win) {
 function getIconLabelUnused(key) {
   const map = { notes: 'Notes', calc: 'Calc', paint: 'Paint', snake: 'Snake' };
   return map[key] || key;
+}
+
+function closeMenus() {
+  startMenu.hidden = true;
+  startBtn.classList.remove('open');
+}
+
+function updateClock() {
+  const d = new Date();
+  let h = d.getHours();
+  const m = String(d.getMinutes()).padStart(2, '0');
+  const ap = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  clockEl.textContent = h + ':' + m + ' ' + ap;
 }
 
 function focusTopRemaining() {
@@ -201,6 +218,12 @@ function openApp(key) {
   return true;
 }
 
+function resetDesktop() {
+  Object.keys(wins).forEach(closeWin);
+  cascade = 0;
+  openApp('notes');
+}
+
 document.querySelectorAll('.desk-icon').forEach(btn => {
   btn.onclick = (e) => {
     e.stopPropagation();
@@ -208,4 +231,27 @@ document.querySelectorAll('.desk-icon').forEach(btn => {
   };
 });
 
+startBtn.onclick = (e) => {
+  e.stopPropagation();
+  const open = startMenu.hidden;
+  startMenu.hidden = !open;
+  startBtn.classList.toggle('open', open);
+};
+
+startMenu.onclick = (e) => {
+  const btn = e.target.closest('.menu-item');
+  if (!btn) return;
+  closeMenus();
+  if (btn.id === 'reset-desk') resetDesktop();
+  else if (btn.dataset.app) openApp(btn.dataset.app);
+};
+
+desktop.onmousedown = (e) => {
+  if (!e.target.closest('.start-menu') && !e.target.closest('.start-btn')) {
+    closeMenus();
+  }
+};
+
+updateClock();
+setInterval(updateClock, 15000);
 openApp('notes');

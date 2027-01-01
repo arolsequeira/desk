@@ -23,8 +23,29 @@
 
     <div id="win-layer" class="win-layer"></div>
 
+    <div id="start-menu" class="start-menu" hidden>
+      <div class="start-side"><span>DESK 98</span></div>
+      <div class="start-items">
+        <button type="button" class="menu-item" data-app="notes">Notes</button>
+        <div class="menu-sep"></div>
+        <button type="button" class="menu-item" id="reset-desk">Reset Desktop</button>
+      </div>
+    </div>
+
     <div id="taskbar" class="taskbar">
+      <button type="button" id="start-btn" class="start-btn">
+        <svg viewBox="0 0 16 16" width="14" height="14">
+          <rect x="1" y="1" width="6" height="6" fill="#cc0000"/>
+          <rect x="9" y="1" width="6" height="6" fill="#008000"/>
+          <rect x="1" y="9" width="6" height="6" fill="#0000cc"/>
+          <rect x="9" y="9" width="6" height="6" fill="#e6b800"/>
+        </svg>
+        <span>Start</span>
+      </button>
       <div id="task-tabs" class="task-tabs"></div>
+      <div class="tray">
+        <span id="clock">12:00</span>
+      </div>
     </div>
   </div>
 

@@ -229,6 +229,25 @@ html, body {
   z-index: 9000;
 }
 
+.start-btn {
+  height: 26px;
+  padding: 0 9px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #000 #000 #fff;
+  font: bold 12px/1 Tahoma, Arial, sans-serif;
+  color: #000;
+  cursor: pointer;
+}
+
+.start-btn.open {
+  border-color: #000 #fff #fff #000;
+  background: #b0b0b0;
+}
+
 .task-tabs {
   flex: 1;
   display: flex;
@@ -258,4 +277,78 @@ html, body {
   border-color: #000 #fff #fff #000;
   background: #dcdcdc;
   font-weight: bold;
+}
+
+.tray {
+  height: 26px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  font-size: 11px;
+}
+
+.start-menu {
+  position: absolute;
+  left: 2px;
+  bottom: 34px;
+  width: 192px;
+  display: flex;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #000 #000 #fff;
+  z-index: 9100;
+}
+
+.start-menu[hidden],
+.ctx-menu[hidden] {
+  display: none;
+}
+
+.start-side {
+  width: 24px;
+  background: linear-gradient(180deg, #000080, #1084d0);
+  color: #e0e0e0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 8px;
+}
+
+.start-side span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.start-items {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 2px;
+}
+
+.menu-item {
+  width: 100%;
+  padding: 6px 12px;
+  background: none;
+  border: none;
+  text-align: left;
+  font: inherit;
+  color: #000;
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  background: #000080;
+  color: #fff;
+}
+
+.menu-sep {
+  height: 1px;
+  background: #808080;
+  border-bottom: 1px solid #fff;
+  margin: 3px 2px;
 }
