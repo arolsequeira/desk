@@ -41,9 +41,10 @@ function initPaint(el) {
   }
 
   function pt(e) {
+    var r = cvs.getBoundingClientRect();
     return {
-      x: e.clientX,
-      y: e.clientY
+      x: (e.clientX - r.left) * (cvs.width / r.width),
+      y: (e.clientY - r.top) * (cvs.height / r.height)
     };
   }
 
