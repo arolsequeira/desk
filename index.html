@@ -34,6 +34,18 @@
         </svg>
         <span>Calc</span>
       </button>
+
+      <button type="button" class="desk-icon" data-app="paint">
+        <svg viewBox="0 0 32 32" width="32" height="32">
+          <path d="M16 4 C8 4 3 10 3 16 C3 22 8 27 15 27 C18 27 20 25 19 22 C18 20 20 19 22 19 C26 19 29 17 29 13 C29 8 23 4 16 4 Z" fill="#f0dfb8" stroke="#000" stroke-width="1.5"/>
+          <circle cx="10" cy="14" r="2.2" fill="#cc0000"/>
+          <circle cx="14" cy="9.5" r="2.2" fill="#e6b800"/>
+          <circle cx="20" cy="10" r="2.2" fill="#008000"/>
+          <circle cx="23.5" cy="14.5" r="2.2" fill="#0000cc"/>
+          <circle cx="10.5" cy="20.5" r="2.2" fill="#000"/>
+        </svg>
+        <span>Paint</span>
+      </button>
     </div>
 
     <div id="win-layer" class="win-layer"></div>
@@ -43,6 +55,7 @@
       <div class="start-items">
         <button type="button" class="menu-item" data-app="notes">Notes</button>
         <button type="button" class="menu-item" data-app="calc">Calculator</button>
+        <button type="button" class="menu-item" data-app="paint">Paint</button>
         <div class="menu-sep"></div>
         <button type="button" class="menu-item" id="reset-desk">Reset Desktop</button>
       </div>
@@ -65,6 +78,7 @@
     </div>
   </div>
 
+  <script src="apps/paint.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

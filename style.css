@@ -281,6 +281,44 @@ html, body {
   grid-row: span 2;
 }
 
+.paint-wrap {
+  display: flex;
+  height: 100%;
+  gap: 4px;
+}
+
+.paint-side {
+  width: 68px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.paint-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.paint-tools .btn95 {
+  padding: 3px 4px;
+  font-size: 11px;
+}
+
+.paint-stage {
+  flex: 1;
+  overflow: auto;
+  background: #808080;
+  padding: 4px;
+}
+
+.paint-stage canvas {
+  display: block;
+  background: #fff;
+  cursor: crosshair;
+}
+
 .taskbar {
   position: absolute;
   left: 0;

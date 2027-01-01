@@ -310,6 +310,8 @@ function openApp(key) {
         disp.textContent = cur;
       }
     };
+  } else if (key === 'paint') {
+    item.cleanup = initPaint(body);
   }
 
   focusWin(id);
