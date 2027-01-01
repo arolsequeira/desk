@@ -213,6 +213,17 @@ function openApp(key) {
     window.addEventListener('mouseup', stop);
   };
 
+  if (key === 'notes') {
+    body.innerHTML =
+      '<div class="notes-wrap">' +
+        '<div class="notes-bar"><span>notes.txt</span><span>autosave</span></div>' +
+        '<textarea class="notes-area sunken" spellcheck="false"></textarea>' +
+      '</div>';
+    const area = body.querySelector('.notes-area');
+    area.value = localStorage.getItem('desk_notes') || 'welcome to desk 98.\n\nnotes save in localStorage.\nyou can also view them in Terminal with: cat notes.txt';
+    area.oninput = () => localStorage.setItem('desk_notes', area.value);
+  }
+
   focusWin(id);
   console.log('open win', key, id);
   return true;
