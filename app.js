@@ -103,10 +103,12 @@ function openApp(key) {
       '<span class="win-title">' + spec.title + '</span>' +
       '<div class="win-btns">' +
         '<button type="button" class="win-ctrl" data-a="min">_</button>' +
+        '<button type="button" class="win-ctrl" data-a="max">[]</button>' +
         '<button type="button" class="win-ctrl" data-a="close">X</button>' +
       '</div>' +
     '</div>' +
-    '<div class="win-body"></div>';
+    '<div class="win-body"></div>' +
+    '<div class="win-resize"></div>';
 
   const tab = document.createElement('button');
   tab.type = 'button';
@@ -122,6 +124,7 @@ function openApp(key) {
 
   const bar = win.querySelector('.win-bar');
   const body = win.querySelector('.win-body');
+  const handle = win.querySelector('.win-resize');
 
   const item = { id, key, el: win, tab, min: false, cleanup: null };
   wins[id] = item;
@@ -132,6 +135,7 @@ function openApp(key) {
   bar.onmousedown = (e) => {
     if (e.target.closest('.win-btns')) return;
     focusWin(id);
+    if (win.classList.contains('maximized')) return;
     const sx = e.clientX;
     const sy = e.clientY;
     const ox = win.offsetLeft;
@@ -153,13 +157,43 @@ function openApp(key) {
     window.addEventListener('mouseup', stop);
   };
 
+  bar.ondblclick = (e) => {
+    if (e.target.closest('.win-btns')) return;
+    win.classList.toggle('maximized');
+  };
+
   win.querySelector('[data-a="min"]').onclick = (e) => {
     e.stopPropagation();
     minimizeWin(id);
   };
+  win.querySelector('[data-a="max"]').onclick = (e) => {
+    e.stopPropagation();
+    win.classList.toggle('maximized');
+    focusWin(id);
+  };
   win.querySelector('[data-a="close"]').onclick = (e) => {
     e.stopPropagation();
     closeWin(id);
+  };
+
+  handle.onmousedown = (e) => {
+    e.stopPropagation();
+    focusWin(id);
+    const sx = e.clientX;
+    const sy = e.clientY;
+    const ow = win.offsetWidth;
+    const oh = win.offsetHeight;
+
+    function move(ev) {
+      win.style.width = Math.max(210, ow + (ev.clientX - sx)) + 'px';
+      win.style.height = Math.max(140, oh + (ev.clientY - sy)) + 'px';
+    }
+    function stop() {
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseup', stop);
+    }
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', stop);
   };
 
   focusWin(id);

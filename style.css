@@ -171,6 +171,28 @@ html, body {
   user-select: text;
 }
 
+.win-resize {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 12px;
+  height: 12px;
+  cursor: nwse-resize;
+  background: linear-gradient(
+    135deg,
+    transparent 45%,
+    #808080 45% 55%,
+    transparent 55% 68%,
+    #808080 68% 78%,
+    transparent 78% 88%,
+    #808080 88%
+  );
+}
+
+.win.maximized .win-resize {
+  display: none;
+}
+
 .btn95 {
   background: #c0c0c0;
   color: #000;
