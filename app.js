@@ -255,7 +255,7 @@ function openApp(key) {
       if (o === '+') return a + b;
       if (o === '-') return a - b;
       if (o === '*') return a * b;
-      if (o === '/') return a / b;
+      if (o === '/') return b === 0 ? 'Err' : a / b;
       return b;
     }
 
@@ -282,12 +282,30 @@ function openApp(key) {
         }
         disp.textContent = cur;
       } else if ('+-*/'.includes(k)) {
-        prev = Number(cur);
+        const val = Number(cur);
+        if (prev !== null && op && !fresh) {
+          const r = calc(prev, val, op);
+          if (r === 'Err') {
+            disp.textContent = 'Err';
+            cur = '0'; prev = null; op = null; fresh = true;
+            return;
+          }
+          prev = r;
+          cur = String(Number(r.toFixed(10)));
+          disp.textContent = cur;
+        } else {
+          prev = val;
+        }
         op = k;
         fresh = true;
       } else if (k === '=' && op && prev !== null) {
         const r = calc(prev, Number(cur), op);
-        cur = String(r);
+        if (r === 'Err') {
+          disp.textContent = 'Err';
+          cur = '0'; prev = null; op = null; fresh = true;
+          return;
+        }
+        cur = String(Number(r.toFixed(10)));
         prev = null; op = null; fresh = true;
         disp.textContent = cur;
       }
