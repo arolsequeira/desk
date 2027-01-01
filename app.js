@@ -222,6 +222,76 @@ function openApp(key) {
     const area = body.querySelector('.notes-area');
     area.value = localStorage.getItem('desk_notes') || 'welcome to desk 98.\n\nnotes save in localStorage.\nyou can also view them in Terminal with: cat notes.txt';
     area.oninput = () => localStorage.setItem('desk_notes', area.value);
+  } else if (key === 'calc') {
+    body.innerHTML = `
+      <div class="calc-wrap">
+        <div class="calc-display sunken">0</div>
+        <div class="calc-grid">
+          <button type="button" class="btn95" data-k="C">C</button>
+          <button type="button" class="btn95" data-k="BS">&lt;-</button>
+          <button type="button" class="btn95" data-k="/">/</button>
+          <button type="button" class="btn95" data-k="*">*</button>
+          <button type="button" class="btn95" data-k="7">7</button>
+          <button type="button" class="btn95" data-k="8">8</button>
+          <button type="button" class="btn95" data-k="9">9</button>
+          <button type="button" class="btn95" data-k="-">-</button>
+          <button type="button" class="btn95" data-k="4">4</button>
+          <button type="button" class="btn95" data-k="5">5</button>
+          <button type="button" class="btn95" data-k="6">6</button>
+          <button type="button" class="btn95" data-k="+">+</button>
+          <button type="button" class="btn95" data-k="1">1</button>
+          <button type="button" class="btn95" data-k="2">2</button>
+          <button type="button" class="btn95" data-k="3">3</button>
+          <button type="button" class="btn95 calc-eq" data-k="=">=</button>
+          <button type="button" class="btn95 calc-zero" data-k="0">0</button>
+          <button type="button" class="btn95" data-k=".">.</button>
+        </div>
+      </div>
+    `;
+    const disp = body.querySelector('.calc-display');
+    let cur = '0', prev = null, op = null, fresh = false;
+
+    function calc(a, b, o) {
+      if (o === '+') return a + b;
+      if (o === '-') return a - b;
+      if (o === '*') return a * b;
+      if (o === '/') return a / b;
+      return b;
+    }
+
+    body.querySelector('.calc-grid').onclick = (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      const k = btn.dataset.k;
+      if (k === 'C') {
+        cur = '0'; prev = null; op = null; fresh = false;
+        disp.textContent = '0';
+      } else if (k === 'BS') {
+        if (!fresh) {
+          cur = cur.length > 1 ? cur.slice(0, -1) : '0';
+          disp.textContent = cur;
+        }
+      } else if ('0123456789.'.includes(k)) {
+        if (fresh) {
+          cur = k === '.' ? '0.' : k;
+          fresh = false;
+        } else if (k === '.') {
+          if (!cur.includes('.')) cur += '.';
+        } else {
+          cur = cur === '0' ? k : cur + k;
+        }
+        disp.textContent = cur;
+      } else if ('+-*/'.includes(k)) {
+        prev = Number(cur);
+        op = k;
+        fresh = true;
+      } else if (k === '=' && op && prev !== null) {
+        const r = calc(prev, Number(cur), op);
+        cur = String(r);
+        prev = null; op = null; fresh = true;
+        disp.textContent = cur;
+      }
+    };
   }
 
   focusWin(id);
