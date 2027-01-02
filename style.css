@@ -306,6 +306,31 @@ html, body {
   font-size: 11px;
 }
 
+.paint-size {
+  width: 100%;
+  font: inherit;
+  font-size: 11px;
+}
+
+.paint-colors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.paint-sw {
+  height: 18px;
+  padding: 0;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  cursor: pointer;
+}
+
+.paint-sw.picked {
+  outline: 2px solid #000;
+  outline-offset: -2px;
+}
+
 .paint-stage {
   flex: 1;
   overflow: auto;
