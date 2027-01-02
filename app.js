@@ -314,6 +314,11 @@ function openApp(key) {
     item.cleanup = initPaint(body);
   } else if (key === 'snake') {
     item.cleanup = startSnake(body, win);
+  } else if (key === 'term') {
+    setupTerminal(body, {
+      openApp,
+      getNotes: () => localStorage.getItem('desk_notes') || ''
+    });
   }
 
   focusWin(id);
