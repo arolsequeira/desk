@@ -5,16 +5,25 @@ function startSnake(container, win) {
   container.innerHTML = `
     <div class="snake-wrap">
       <div class="snake-top">
-        <span>Score: <b class="sn-score">0</b></span>
+        <span>Score: <b class="sn-score">0</b> | Best: <b class="sn-best">0</b></span>
+        <div>
+          <button type="button" class="btn95 sn-pause">Pause</button>
+          <button type="button" class="btn95 sn-reset">Restart</button>
+        </div>
       </div>
       <canvas class="snake-board sunken" width="${N * S}" height="${N * S}"></canvas>
-      <div class="snake-hint">Arrows / WASD</div>
+      <div class="snake-hint">Arrows / WASD, Space pause</div>
     </div>
   `;
 
   const c = container.querySelector('.snake-board');
   const ctx = c.getContext('2d');
   const scoreEl = container.querySelector('.sn-score');
+  const bestEl = container.querySelector('.sn-best');
+  const pauseBtn = container.querySelector('.sn-pause');
+
+  let best = parseInt(localStorage.getItem('desk_snake_best') || '0', 10);
+  bestEl.textContent = best;
 
   let body = [];
   let dx = 1;
@@ -23,6 +32,7 @@ function startSnake(container, win) {
   let ndy = 0;
   let apple = { x: 12, y: 10 };
   let score = 0;
+  let paused = false;
   let over = false;
 
   function spawnApple() {
@@ -41,8 +51,10 @@ function startSnake(container, win) {
     dx = 1; dy = 0;
     ndx = 1; ndy = 0;
     score = 0;
+    paused = false;
     over = false;
     scoreEl.textContent = 0;
+    pauseBtn.textContent = 'Pause';
     spawnApple();
     render();
   }
@@ -59,20 +71,20 @@ function startSnake(container, win) {
       ctx.fillRect(body[i].x * S + 1, body[i].y * S + 1, S - 2, S - 2);
     }
 
-    if (over) {
+    if (over || paused) {
       ctx.fillStyle = 'rgba(0,0,0,0.6)';
       ctx.fillRect(0, 0, c.width, c.height);
       ctx.fillStyle = '#fff';
       ctx.font = 'bold 16px "Courier New", monospace';
       ctx.textAlign = 'center';
-      ctx.fillText('GAME OVER', c.width / 2, c.height / 2 - 4);
+      ctx.fillText(over ? 'GAME OVER' : 'PAUSED', c.width / 2, c.height / 2 - 4);
       ctx.font = '12px "Courier New", monospace';
-      ctx.fillText('Press R to restart', c.width / 2, c.height / 2 + 16);
+      ctx.fillText(over ? 'Press R to restart' : 'Space to resume', c.width / 2, c.height / 2 + 16);
     }
   }
 
   function tick() {
-    if (over) return;
+    if (paused || over) return;
     dx = ndx;
     dy = ndy;
     const head = { x: body[0].x + dx, y: body[0].y + dy };
@@ -88,6 +100,11 @@ function startSnake(container, win) {
     if (head.x === apple.x && head.y === apple.y) {
       score += 10;
       scoreEl.textContent = score;
+      if (score > best) {
+        best = score;
+        bestEl.textContent = best;
+        localStorage.setItem('desk_snake_best', best);
+      }
       spawnApple();
     } else {
       body.pop();
@@ -98,6 +115,15 @@ function startSnake(container, win) {
   function keydown(e) {
     if (!win.classList.contains('active') || win.classList.contains('minimized')) return;
     const k = e.key.toLowerCase();
+    if (k === ' ') {
+      e.preventDefault();
+      if (!over) {
+        paused = !paused;
+        pauseBtn.textContent = paused ? 'Resume' : 'Pause';
+        render();
+      }
+      return;
+    }
     if (k === 'r' && over) {
       restart();
       return;
@@ -116,6 +142,14 @@ function startSnake(container, win) {
       }
     }
   }
+
+  pauseBtn.onclick = () => {
+    if (over) return;
+    paused = !paused;
+    pauseBtn.textContent = paused ? 'Resume' : 'Pause';
+    render();
+  };
+  container.querySelector('.sn-reset').onclick = restart;
 
   window.addEventListener('keydown', keydown);
   const loop = setInterval(tick, 120);
