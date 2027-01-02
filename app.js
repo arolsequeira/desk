@@ -312,6 +312,8 @@ function openApp(key) {
     };
   } else if (key === 'paint') {
     item.cleanup = initPaint(body);
+  } else if (key === 'snake') {
+    item.cleanup = startSnake(body, win);
   }
 
   focusWin(id);

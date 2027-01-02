@@ -344,6 +344,33 @@ html, body {
   cursor: crosshair;
 }
 
+.snake-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  align-items: center;
+  gap: 5px;
+  padding: 3px;
+}
+
+.snake-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Courier New", monospace;
+}
+
+.snake-board {
+  background: #0d160d;
+  display: block;
+}
+
+.snake-hint {
+  font-size: 11px;
+  color: #333;
+}
+
 .taskbar {
   position: absolute;
   left: 0;
