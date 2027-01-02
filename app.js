@@ -3,6 +3,7 @@ const winLayer = document.getElementById('win-layer');
 const taskTabs = document.getElementById('task-tabs');
 const startBtn = document.getElementById('start-btn');
 const startMenu = document.getElementById('start-menu');
+const ctxMenu = document.getElementById('ctx-menu');
 const clockEl = document.getElementById('clock');
 
 const WALLPAPERS = ['teal', 'clouds', 'midnight', 'sand'];
@@ -46,6 +47,7 @@ function setWallpaper(name) {
 function closeMenus() {
   startMenu.hidden = true;
   startBtn.classList.remove('open');
+  ctxMenu.hidden = true;
 }
 
 function updateClock() {
@@ -367,6 +369,23 @@ function openApp(key) {
   return true;
 }
 
+function tileWindows() {
+  const open = Object.values(wins).filter(w => !w.min);
+  if (!open.length) return;
+  const cols = Math.ceil(Math.sqrt(open.length));
+  const rows = Math.ceil(open.length / cols);
+  const cw = Math.floor((window.innerWidth - 90) / cols);
+  const ch = Math.floor((window.innerHeight - 40) / rows);
+
+  open.forEach((w, i) => {
+    w.el.classList.remove('maximized');
+    w.el.style.left = (88 + (i % cols) * cw) + 'px';
+    w.el.style.top = (4 + Math.floor(i / cols) * ch) + 'px';
+    w.el.style.width = Math.max(210, cw - 6) + 'px';
+    w.el.style.height = Math.max(140, ch - 6) + 'px';
+  });
+}
+
 function resetDesktop() {
   Object.keys(wins).forEach(closeWin);
   cascade = 0;
@@ -377,12 +396,19 @@ function resetDesktop() {
 document.querySelectorAll('.desk-icon').forEach(btn => {
   btn.onclick = (e) => {
     e.stopPropagation();
+    closeMenus();
+    document.querySelectorAll('.desk-icon').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  };
+  btn.ondblclick = (e) => {
+    e.stopPropagation();
     openApp(btn.dataset.app);
   };
 });
 
 startBtn.onclick = (e) => {
   e.stopPropagation();
+  ctxMenu.hidden = true;
   const open = startMenu.hidden;
   startMenu.hidden = !open;
   startBtn.classList.toggle('open', open);
@@ -396,11 +422,37 @@ startMenu.onclick = (e) => {
   else if (btn.dataset.app) openApp(btn.dataset.app);
 };
 
+desktop.oncontextmenu = (e) => {
+  if (e.target.closest('.win') || e.target.closest('.taskbar')) return;
+  e.preventDefault();
+  closeMenus();
+  ctxMenu.hidden = false;
+  ctxMenu.style.left = e.clientX + 'px';
+  ctxMenu.style.top = e.clientY + 'px';
+};
+
+ctxMenu.onclick = (e) => {
+  const btn = e.target.closest('.menu-item');
+  if (!btn) return;
+  closeMenus();
+  const act = btn.dataset.ctx;
+  if (act === 'tile') tileWindows();
+  else if (act === 'reset') resetDesktop();
+  else openApp(act);
+};
+
 desktop.onmousedown = (e) => {
-  if (!e.target.closest('.start-menu') && !e.target.closest('.start-btn')) {
+  if (!e.target.closest('.start-menu') && !e.target.closest('.start-btn') && !e.target.closest('.ctx-menu')) {
     closeMenus();
   }
+  if (!e.target.closest('.desk-icon')) {
+    document.querySelectorAll('.desk-icon').forEach(b => b.classList.remove('selected'));
+  }
 };
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeMenus();
+});
 
 const savedWp = localStorage.getItem('desk_wp');
 if (savedWp) setWallpaper(savedWp);

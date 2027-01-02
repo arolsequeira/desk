@@ -590,6 +590,18 @@ html, body {
   padding: 2px;
 }
 
+.ctx-menu {
+  position: absolute;
+  min-width: 155px;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #000 #000 #fff;
+  padding: 2px;
+  display: flex;
+  flex-direction: column;
+  z-index: 9200;
+}
+
 .menu-item {
   width: 100%;
   padding: 6px 12px;
