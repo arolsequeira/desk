@@ -104,7 +104,6 @@ function initPaint(el) {
 
   cvs.onmousedown = function (e) {
     var p = pt(e);
-    console.log('paint down', p.x, p.y);
     down = true;
     lx = p.x;
     ly = p.y;

@@ -365,7 +365,6 @@ function openApp(key) {
   }
 
   focusWin(id);
-  console.log('open win', key, id);
   return true;
 }
 

@@ -36,7 +36,6 @@ function setupTerminal(box, desk) {
     const parts = raw.split(' ');
     const cmd = parts[0].toLowerCase();
     const rest = parts.slice(1).join(' ');
-    console.log('term cmd', cmd);
 
     switch (cmd) {
       case 'help':

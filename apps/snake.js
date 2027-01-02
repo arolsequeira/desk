@@ -91,7 +91,6 @@ function startSnake(container, win) {
 
     if (head.x < 0 || head.y < 0 || head.x >= N || head.y >= N || body.some(p => p.x === head.x && p.y === head.y)) {
       over = true;
-      console.log('snake over', score);
       render();
       return;
     }
