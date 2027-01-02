@@ -109,8 +109,11 @@ function startSnake(container, win) {
     if (k === 'arrowright' || k === 'd') { tx = 1; ty = 0; }
     if (tx !== null) {
       e.preventDefault();
-      ndx = tx;
-      ndy = ty;
+      // stop 180 turn
+      if (tx + dx !== 0 || ty + dy !== 0) {
+        ndx = tx;
+        ndy = ty;
+      }
     }
   }
 
