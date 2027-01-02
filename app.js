@@ -5,6 +5,7 @@ const startBtn = document.getElementById('start-btn');
 const startMenu = document.getElementById('start-menu');
 const clockEl = document.getElementById('clock');
 
+const WALLPAPERS = ['teal', 'clouds', 'midnight', 'sand'];
 const APPS = {
   notes: { title: 'Notes', w: 380, h: 270 },
   calc: { title: 'Calculator', w: 240, h: 305 },
@@ -32,6 +33,14 @@ function snapToEdgeStub(win) {
 function getIconLabelUnused(key) {
   const map = { notes: 'Notes', calc: 'Calc', paint: 'Paint', snake: 'Snake' };
   return map[key] || key;
+}
+
+function setWallpaper(name) {
+  if (!WALLPAPERS.includes(name)) return false;
+  WALLPAPERS.forEach(w => desktop.classList.remove('wp-' + w));
+  desktop.classList.add('wp-' + name);
+  localStorage.setItem('desk_wp', name);
+  return true;
 }
 
 function closeMenus() {
@@ -104,6 +113,14 @@ function closeWin(id) {
 function openApp(key) {
   const spec = APPS[key];
   if (!spec) return false;
+
+  if (key === 'settings' || key === 'about') {
+    const existing = Object.values(wins).find(w => w.key === key);
+    if (existing) {
+      focusWin(existing.id);
+      return true;
+    }
+  }
 
   const id = nextId++;
   const step = (cascade++ % 7) * 24;
@@ -317,8 +334,32 @@ function openApp(key) {
   } else if (key === 'term') {
     setupTerminal(body, {
       openApp,
+      setWallpaper,
       getNotes: () => localStorage.getItem('desk_notes') || ''
     });
+  } else if (key === 'settings') {
+    body.innerHTML = `
+      <div class="settings-wrap">
+        <div>Wallpaper:</div>
+        <div class="wp-grid">
+          <button type="button" class="btn95 wp-card" data-wp="teal"><div class="wp-swatch wp-teal"></div><span>Teal</span></button>
+          <button type="button" class="btn95 wp-card" data-wp="clouds"><div class="wp-swatch wp-clouds"></div><span>Clouds</span></button>
+          <button type="button" class="btn95 wp-card" data-wp="midnight"><div class="wp-swatch wp-midnight"></div><span>Midnight</span></button>
+          <button type="button" class="btn95 wp-card" data-wp="sand"><div class="wp-swatch wp-sand"></div><span>Sand</span></button>
+        </div>
+      </div>
+    `;
+    body.querySelectorAll('[data-wp]').forEach(b => {
+      b.onclick = () => setWallpaper(b.dataset.wp);
+    });
+  } else if (key === 'about') {
+    body.innerHTML =
+      '<div class="about-wrap">' +
+        '<p><b>desk 98</b></p>' +
+        '<p>Small retro desktop made with HTML, CSS, and JS. Double-click icons or right-click the wallpaper.</p>' +
+        '<div class="about-actions"><button type="button" class="btn95 about-ok">OK</button></div>' +
+      '</div>';
+    body.querySelector('.about-ok').onclick = () => closeWin(id);
   }
 
   focusWin(id);
@@ -329,6 +370,7 @@ function openApp(key) {
 function resetDesktop() {
   Object.keys(wins).forEach(closeWin);
   cascade = 0;
+  setWallpaper('teal');
   openApp('notes');
 }
 
@@ -359,6 +401,9 @@ desktop.onmousedown = (e) => {
     closeMenus();
   }
 };
+
+const savedWp = localStorage.getItem('desk_wp');
+if (savedWp) setWallpaper(savedWp);
 
 updateClock();
 setInterval(updateClock, 15000);
