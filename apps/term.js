@@ -16,6 +16,14 @@ function setupTerminal(box, desk) {
     out.scrollTop = out.scrollHeight;
   }
 
+  function files() {
+    return {
+      'about.txt': 'desk 98 - retro desktop in plain js\nmade by arol',
+      'notes.txt': desk.getNotes() || '(empty)',
+      'todo.txt': '- beat 200 in snake\n- test paint\n- try clouds theme'
+    };
+  }
+
   box.querySelector('.term-wrap').onclick = () => inp.focus();
 
   inp.onkeydown = (e) => {
@@ -32,13 +40,30 @@ function setupTerminal(box, desk) {
 
     switch (cmd) {
       case 'help':
-        say('help, open <app>, echo <text>, date, whoami, clear');
+        say('help, ls, cat <file>, open <app>, theme <name>, echo <text>, date, whoami, clear');
         break;
+      case 'ls':
+        say(Object.keys(files()).join('  '));
+        break;
+      case 'cat': {
+        const f = files();
+        if (!rest) say('usage: cat <file>');
+        else if (f[rest] !== undefined) say(f[rest]);
+        else say('no such file: ' + rest);
+        break;
+      }
       case 'open': {
         const app = (parts[1] || '').toLowerCase();
         if (!app) say('apps: notes, calc, paint, snake, term, settings, about');
         else if (desk.openApp(app)) say('opened ' + app);
         else say('unknown app: ' + app);
+        break;
+      }
+      case 'theme': {
+        const wp = (parts[1] || '').toLowerCase();
+        if (!wp) say('themes: teal, clouds, midnight, sand');
+        else if (desk.setWallpaper(wp)) say('set wallpaper to ' + wp);
+        else say('unknown theme: ' + wp);
         break;
       }
       case 'echo':
