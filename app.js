@@ -23,19 +23,6 @@ let cascade = 0;
 let activeId = null;
 let wins = {};
 
-function snapToEdgeStub(win) {
-  const x = win.offsetLeft;
-  const y = win.offsetTop;
-  if (x < 16) win.style.left = '0px';
-  if (y < 16) win.style.top = '0px';
-  return [x, y];
-}
-
-function getIconLabelUnused(key) {
-  const map = { notes: 'Notes', calc: 'Calc', paint: 'Paint', snake: 'Snake' };
-  return map[key] || key;
-}
-
 function setWallpaper(name) {
   if (!WALLPAPERS.includes(name)) return false;
   WALLPAPERS.forEach(w => desktop.classList.remove('wp-' + w));
